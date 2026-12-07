@@ -2,7 +2,7 @@ package com.sushovan.collection.arraylist;
 
 import java.util.ArrayList;
 
-public class Driver1 {
+public class Driver01 {
 	public static void main(String[] args) {
 		ArrayList<Integer> list = new ArrayList<>(); // for now capacity is 0
 		System.out.println(list.size()); // 0
