@@ -1,6 +1,5 @@
 package com.kodewala.collection14;
 
-import java.util.Comparator;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -14,18 +13,15 @@ public class Driver {
 		Product product6 = new Product("Basmati Rice", "Electronic");
 		Product product7 = new Product("Running Shoes", "Fashion");
 		
-		Comparator<Product> comparator = (Product p1, Product p2) -> {
-			System.out.println(" Comparing " + p1.productName + " with, " 
-					+ p2.productName + " result : " 
-					+ p1.productName.compareTo(p2.productName));
-			int result = p1.productName.compareTo(p2.productName);
-			if (result == 0) {
-				result = p1.productType.compareTo(p2.productType);
-			}
-			return result;
-		};
+		/*
+		 * Comparator<Product> comparator = (Product p1, Product p2) -> {
+		 * System.out.println(" Comparing " + p1.productName + " with, " +
+		 * p2.productName + " result : " + p1.productName.compareTo(p2.productName));
+		 * int result = p1.productName.compareTo(p2.productName); if (result == 0) {
+		 * result = p1.productType.compareTo(p2.productType); } return result; };
+		 */
 		
-		Set<Product> products = new TreeSet<Product>(comparator);
+		Set<Product> products = new TreeSet<Product>();
 		
 		products.add(product1);
 		products.add(product2);
