@@ -1,4 +1,4 @@
-package com.kodewala.collection6;
+package com.kodewala.collection5;
 
 import java.util.HashSet;
 
