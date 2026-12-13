@@ -1,4 +1,4 @@
-package com.kodewala.collection5;
+package com.kodewala.collection6;
 
 public class Driver2 {
 	@SuppressWarnings("unused")

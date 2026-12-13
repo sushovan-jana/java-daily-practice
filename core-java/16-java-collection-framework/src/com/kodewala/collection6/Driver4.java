@@ -1,4 +1,4 @@
-package com.kodewala.collection5;
+package com.kodewala.collection6;
 
 import java.util.HashSet;
 
@@ -12,9 +12,8 @@ public class Driver4 {
 		hashSet.add("A");
 		hashSet.add("Z");
 		hashSet.add("C");
-		
+		hashSet.add("BLR"); // Will be placed in 9th index : formula ==> ("BLR".hashCode() ^ ("BLR".hashCode >>> 16)) & 15
 		System.out.println(hashSet);
-
 		
 		/**
 		 * They are using bitwise AND operator to get the index from hashCode they calculated
@@ -23,11 +22,16 @@ public class Driver4 {
 		 */
 		
 		String eleString = "BLR";
+		
 		int hashCode = eleString.hashCode();
+		
+//		FORMULA -> How add() method works internally ?
+		
+		int spreadHash = hashCode^(hashCode >>> 16);
 		
 		System.out.println(hashCode);
 		
-		int index = hashCode & 15;
+		int index = spreadHash & 15;
 		System.out.println(index);
 		
 		boolean doContains = hashSet.contains("a");
