@@ -32,8 +32,9 @@ public class Driver4 {
 		
 		boolean doContains = hashSet.contains("a");
 		System.out.println(doContains);
-
-
+		
+		boolean remove = hashSet.remove("C");
+		System.out.println(remove);
 
 	}
 } 
