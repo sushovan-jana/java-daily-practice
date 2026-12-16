@@ -18,7 +18,8 @@ public class Driver2 {
 			
 //			remove the element at index 2
 			list.remove(2);
-			
+			System.out.println(list);
+
 			System.out.println(element);
 
 		}
