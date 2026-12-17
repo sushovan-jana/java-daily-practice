@@ -27,4 +27,25 @@ public class Driver17 {
 		a[index++] = obj;
 		
 	}
+	
+	@Override
+	public String toString() {
+		StringBuilder builder = new StringBuilder();
+		builder.append("[");
+		for (int i = 0; i < a.length; i++) {
+			
+			if (i == (a.length - 1)) {
+				builder.append(a[i]);
+			} else {
+				if (null != a[i])
+					builder.append(a[i]);
+			}
+			
+			
+			builder.append(a[i] + ", ");
+		}
+		builder.append("]");
+		
+		return builder.toString(); // builder is StringBuilder type and this method expects String to return, so converting StringBuilder to String
+	}
 }
