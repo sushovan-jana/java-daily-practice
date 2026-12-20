@@ -1,8 +1,8 @@
 package com.kodewala.ecommerce.service;
 
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
-
 import com.kodewala.ecommerce.model.Product;
 import com.kodewala.ecommerce.repository.ProductRepository;
 
@@ -11,7 +11,7 @@ public class ProductManagement {
 
 	public ProductManagement(List<Product> listOfProducts) {
 		super();
-		productRepository = new ProductRepository(listOfProducts);
+		this.productRepository = new ProductRepository(listOfProducts);
 	}
 
 	public ProductManagement(ProductRepository productRepository) {
@@ -115,7 +115,7 @@ public class ProductManagement {
 	public void updateProductQuantity(String id, int quantity) {
 		List<Product> allProducts = getAllProducts();
 		for (Product p : allProducts) {
-			if (p.getProductId() == id) {
+			if (p.getProductId().equalsIgnoreCase(id)) {
 				p.setQuantity(quantity);
 			}
 		}
@@ -123,13 +123,25 @@ public class ProductManagement {
 
 	public boolean deleteProduct(String name) {
 		List<Product> allProducts = getAllProducts();
-		for (Product p : allProducts) {
-			if (p.getProductName().equals(name)) {
-				allProducts.remove(p);
+		Iterator<Product> iterator = allProducts.iterator();
+		while (iterator.hasNext()) {
+			Product p = iterator.next();
+			if (p.getProductName().equalsIgnoreCase(name)) {
+				iterator.remove();
 				return true;
 			}
+			
 		}
-
+		
 		return false;
 	}
+	
+	public java.util.Set<String> getUniqueCategories() {
+		java.util.Set<String> categories = new java.util.HashSet<>();
+		for (Product p : getAllProducts()) {
+			categories.add(p.getCategory());
+		}
+		return categories;
+	}
+
 }

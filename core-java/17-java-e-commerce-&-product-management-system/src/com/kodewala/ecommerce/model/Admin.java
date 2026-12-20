@@ -61,5 +61,10 @@ public class Admin extends User {
 	public void updateProductQuantity(String id, int quantity) {
 		productManagement.updateProductQuantity(id, quantity);
 	}
+	
+	public boolean deleteProduct(String name) {
+		boolean deleteProduct = productManagement.deleteProduct(name);
+		return deleteProduct;
+	}
 
 }

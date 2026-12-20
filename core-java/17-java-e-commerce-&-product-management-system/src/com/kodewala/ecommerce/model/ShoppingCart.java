@@ -1,9 +1,11 @@
 package com.kodewala.ecommerce.model;
 
-import java.awt.color.ICC_ColorSpace;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import com.kodewala.ecommerce.exception.InsufficientStockException;
+import com.kodewala.ecommerce.exception.InvalidQuantityException;
+import com.kodewala.ecommerce.exception.ProductNotFoundException;
 
 public class ShoppingCart {
 
@@ -28,9 +30,24 @@ public class ShoppingCart {
 		 * same then normally add to the List<CartItem> 4. Or, if already present and
 		 * still customer trying to add same product then just update quantity.
 		 */
+		
+		/*
+		 * If customer is giving quantity 0 or less than 0 then exception will rise
+		 */
+		if (cartItem.getQuantity() <= 0) {
+			throw new InvalidQuantityException(" quantity should be greater than 0");
+		}
+		
+		if (cartItem.getQuantity() > cartItem.getProduct().getQuantity()) {
+			throw new InsufficientStockException(" available stock for your product " + cartItem.getProduct().getQuantity());
+		}
+		
 		for (CartItem cItem : listOfCartItems) {
 			if (cItem.getProduct().getProductId().equalsIgnoreCase(cartItem.getProduct().getProductId())) {
-				int updatedQuantity = cItem.getProduct().getQuantity() + cartItem.getProduct().getQuantity();
+				int updatedQuantity = cItem.getProduct().getQuantity() + cartItem.getQuantity();
+				if (updatedQuantity > cItem.getProduct().getQuantity()) {
+					throw new InsufficientStockException(" total quantity exceeds available stock");
+				}
 				cItem.setQuantity(updatedQuantity);
 
 				return;
@@ -40,35 +57,28 @@ public class ShoppingCart {
 		this.listOfCartItems.add(cartItem);
 	}
 
-	public void removeFromCart(CartItem cartItem) {
-		Iterator<CartItem> iterator = listOfCartItems.iterator();
-		while (iterator.hasNext()) {
-			if (iterator.next().getProduct().getProductId().equalsIgnoreCase(cartItem.getProduct().getProductId())) {
-				iterator.remove();
-
-				return;
-			}
+	public void removeFromCart(String id) {
+		boolean isRemoved = listOfCartItems.removeIf(i -> i.getProduct().getProductId().equalsIgnoreCase(id));
+		if (!isRemoved) {
+			throw new ProductNotFoundException(" product with id " + id + " not found in your cart!");
 		}
-
-		System.out.println(" CartItem " + cartItem.getProduct().getProductName());
-
 	}
 
 	public void increaseQuantity(String id) {
 
-		Iterator<CartItem> iterator = listOfCartItems.iterator();
-		while (iterator.hasNext()) {
-			CartItem existingItem = iterator.next();
-
+		for (CartItem existingItem : listOfCartItems) {
 			if (existingItem.getProduct().getProductId().equalsIgnoreCase(id)) {
+				if ((existingItem.getQuantity() + 1) > existingItem.getProduct().getQuantity()) {
+					throw new InsufficientStockException("cannot add mroe, max stock reached");
+				}
+				
 				existingItem.setQuantity(existingItem.getQuantity() + 1);
-				System.out.println("Quantity increased successfully!");
-
+				System.out.println("quantity increased by one");
 				return;
 			}
 		}
-
-		System.out.println("PRODUCT WITH ID " + id + " NOT AVAILABLE!");
+		
+		throw new ProductNotFoundException("product with id " + id + " not exist");
 	}
 
 	public void decreaseQuantity(String id) {
@@ -76,16 +86,22 @@ public class ShoppingCart {
 		Iterator<CartItem> iterator = listOfCartItems.iterator();
 		while (iterator.hasNext()) {
 			CartItem existingItem = iterator.next();
-
 			if (existingItem.getProduct().getProductId().equalsIgnoreCase(id)) {
-				existingItem.setQuantity(existingItem.getQuantity() - 1);
-				System.out.println("Quantity decreased successfully!");
+				if (existingItem.getQuantity() - 1 <= 0) {
+					iterator.remove();
+					System.out.println("item removed from cart, as quantity reached to 0");
 
+				} else {
+					existingItem.setQuantity(existingItem.getQuantity() - 1);
+					System.out.println("quantity decreased by 1");
+
+				}
+				
 				return;
 			}
 		}
-
-		System.out.println("PRODUCT WITH ID " + id + " NOT AVAILABLE!");
+		
+		throw new ProductNotFoundException("product with id " + id + " not found in cart");
 	}
 
 	public void displayCart() {
@@ -131,7 +147,7 @@ public class ShoppingCart {
 	}
 
 	@Override
-	public String toString() {
-		return "ShoppingCart [listOfCartItems=" + listOfCartItems + "]";
-	}
+    public String toString() {
+        return "ShoppingCart [listOfCartItems=" + listOfCartItems + "]";
+    }
 }
