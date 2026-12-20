@@ -130,12 +130,12 @@ public class ProductManagement {
 				iterator.remove();
 				return true;
 			}
-			
+
 		}
-		
+
 		return false;
 	}
-	
+
 	public java.util.Set<String> getUniqueCategories() {
 		java.util.Set<String> categories = new java.util.HashSet<>();
 		for (Product p : getAllProducts()) {
