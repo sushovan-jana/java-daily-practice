@@ -6,6 +6,7 @@ import com.kodewala.ecommerce.model.Admin;
 import com.kodewala.ecommerce.model.CartItem;
 import com.kodewala.ecommerce.model.Customer;
 import com.kodewala.ecommerce.model.Product;
+import com.kodewala.ecommerce.model.ShoppingCart;
 import com.kodewala.ecommerce.service.CustomerManagement;
 import com.kodewala.ecommerce.service.ProductManagement;
 
@@ -67,13 +68,22 @@ public class EcommerceApplication {
 		Admin admin4 = new Admin("ADM104", "Divya Menon", "divya.menon@admin.com", "9844556677",
 				"9 Banjara Hills, Hyderabad", customerManagement, productManagement);
 
-		CartItem cartItem1 = new CartItem(product1);
-		CartItem cartItem2 = new CartItem(product2);
-		CartItem cartItem3 = new CartItem(product4);
-		CartItem cartItem3 = new CartItem(product5);
+		CartItem cartItem1 = new CartItem(product1, 2);
+//		int totalPrice = cartItem1.getTotalPrice();
+//		System.out.println(" total price " + totalPrice);
 		
+		CartItem cartItem2 = new CartItem(product1, 4);
 		
+		ShoppingCart cart = new ShoppingCart();
+		cart.addToCart(cartItem1);
+		cart.addToCart(cartItem2);
 		
+		List<CartItem> listOfCartItems = cart.getListOfCartItems();
+
+		System.out.println(" Final amount : " + cart.getFinalAmount());
+
+		System.out.println(listOfCartItems.size());
+
 		
 
 	}

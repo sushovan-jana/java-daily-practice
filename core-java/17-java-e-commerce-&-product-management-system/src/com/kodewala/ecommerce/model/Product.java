@@ -74,21 +74,24 @@ public class Product {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(brand, category, Integer.valueOf(price), productId, productName, Integer.valueOf(quantity));
+	    return Objects.hash(productId);
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		Product other = (Product) obj;
-		return Objects.equals(brand, other.brand) && Objects.equals(category, other.category) && price == other.price
-				&& Objects.equals(productId, other.productId) && Objects.equals(productName, other.productName)
-				&& quantity == other.quantity;
+
+	    if (this == obj)
+	        return true;
+
+	    if (obj == null)
+	        return false;
+
+	    if (getClass() != obj.getClass())
+	        return false;
+
+	    Product other = (Product) obj;
+
+	    return Objects.equals(productId, other.productId);
 	}
 
 	@Override

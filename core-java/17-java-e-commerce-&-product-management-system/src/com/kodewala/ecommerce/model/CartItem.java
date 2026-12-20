@@ -1,21 +1,33 @@
 package com.kodewala.ecommerce.model;
 
 public class CartItem {
-	Product product;
-	private int totalPrice;
+	private Product product;
+	private int quantity;
 
-	public CartItem(Product product) {
+	public CartItem(Product product, int quantity) {
 		super();
-		int calculatedPrice = product.getPrice() * product.getQuantity();
-		this.totalPrice = calculatedPrice;
+		this.product = product;
+		this.quantity = quantity;
+	}
+
+	public Product getProduct() {
+		return product;
+	}
+
+	public void setProduct(Product product) {
+		this.product = product;
+	}
+
+	public int getQuantity() {
+		return quantity;
+	}
+
+	public void setQuantity(int quantity) {
+		this.quantity = quantity;
 	}
 
 	public int getTotalPrice() {
-		return totalPrice;
-	}
-
-	public void setTotalPrice(int totalPrice) {
-		this.totalPrice = totalPrice;
+		return product.getPrice() * quantity;
 	}
 
 }
