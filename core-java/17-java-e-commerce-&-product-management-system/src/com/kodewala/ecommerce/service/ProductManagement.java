@@ -83,18 +83,17 @@ public class ProductManagement {
 		return null;
 	}
 
-//	search by product name
+	// Search by product name (supports partial & case-insensitive match)
 	public Product getProductByName(String name) {
 		List<Product> allProducts = getAllProducts();
 		for (Product p : allProducts) {
-			if (p.getProductName().equalsIgnoreCase(name)) {
+			if (p.getProductName().toLowerCase().contains(name.trim().toLowerCase())) {
 				return p;
 			}
 		}
-
 		return null;
-
 	}
+
 
 //	update the product price this is available for admin user
 	public void updateProductPrice(String id, int price) {

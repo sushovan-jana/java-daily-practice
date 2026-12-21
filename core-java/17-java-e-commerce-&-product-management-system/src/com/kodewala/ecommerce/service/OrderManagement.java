@@ -22,12 +22,17 @@ public class OrderManagement {
 		this.productManagement = productManagement;
 	}
 
-	public Order placeOrder(Customer customer) {
+	public Order placeOrder(Customer customer, int paidAmount) {
 		ShoppingCart cart = customer.getCart();
 		List<CartItem> listOfCartItems = cart.getListOfCartItems();
 
 		if (listOfCartItems.isEmpty()) {
 			throw new InvalidOrderException("cannot place order as cart is empty");
+		}
+		
+		int totalAmount = cart.getFinalAmount();
+		if (paidAmount < totalAmount) {
+			throw new InvalidOrderException("Payment failed! Paid amount (" + paidAmount + ") is less than total (" + totalAmount + ")");
 		}
 
 //		verify available stock for every item before deducting
@@ -52,7 +57,6 @@ public class OrderManagement {
 
 //		create and save the order
 		String orderId = "ORD" + orderCounter++;
-		int totalAmount = cart.getFinalAmount();
 		Order newOrder = new Order(orderId, customer.getId(), orderedItems, totalAmount, "PLACED", LocalDate.now());
 		orderRepository.saveOrder(newOrder);
 
