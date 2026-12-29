@@ -10,6 +10,9 @@ import java.util.Set;
  */
 public class Driver4 {
 	public static void main(String[] args) {
+//		Using traditional Appraoch
+		System.out.println(" Using traditional approach : ");
+
 		List<String> cities = Arrays.asList("Bangalore", "Chennai", "Bangalore", "Hydrabad", "Bangalore", "Gurgaon", "Hydrabad", "Chennai");
 		/*
 		 * 1. Reading one by one elements
@@ -34,6 +37,15 @@ public class Driver4 {
 		}
 		
 		System.out.println(duplicateCities);
+		
+		
+		System.out.println(" Using StreamAPI concept : ");
+		Set<String> set = new HashSet<>();
+//		Using StreamAPI concept
+		cities.stream()
+			.filter(city -> !set.add(city))
+			.distinct()
+			.forEach(System.out::println);
 		
 	}
 }
