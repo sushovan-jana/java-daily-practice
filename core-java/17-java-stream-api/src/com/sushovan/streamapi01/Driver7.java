@@ -21,12 +21,12 @@ public class Driver7 {
 		
 		List<String> listOfStrings = List.of("Happy", "New", "Year");
 		System.out.println(" Before : " + listOfStrings);
-		List<String> finalOutput = map(listOfStrings, funStringToStringArray);
+		List<String> finalOutput = flatMap(listOfStrings, funStringToStringArray);
 		System.out.println(" After : " + finalOutput);
 
 	}
 	
-	public static List<String> map(List<String> listOfStrings, Function<String, List<String>> mapperFunction) {
+	public static List<String> flatMap(List<String> listOfStrings, Function<String, List<String>> mapperFunction) {
 		ArrayList<String> resultList = new ArrayList<>();
 		for (String str : listOfStrings) {
 			List<String> listOfString = mapperFunction.apply(str);
